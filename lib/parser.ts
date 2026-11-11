@@ -57,6 +57,8 @@ const NAME_TO_TICKER: Record<string, Listing> = {
   "cadence design systems": { US: "CDNS", default: "US" },
   coreweave: { US: "CRWV", default: "US" },
   "core weave": { US: "CRWV", default: "US" },
+  nebius: { US: "NBIS", default: "US" },
+  "nebius group": { US: "NBIS", default: "US" },
   ibm: { US: "IBM", default: "US" },
   adobe: { US: "ADBE", default: "US" },
   qualcomm: { US: "QCOM", default: "US" },
@@ -517,6 +519,8 @@ const NAME_TO_TICKER: Record<string, Listing> = {
   // Allows the user to type just "NVDA" or "MRVL" on a line without the
   // "US" market tag and still resolve correctly. Lowercase keys because
   // NAME_TO_TICKER lookup lowercases the input.
+  nbis: { US: "NBIS", default: "US" },
+
   nvda: { US: "NVDA", default: "US" },
   amzn: { US: "AMZN", default: "US" },
   mrvl: { US: "MRVL", default: "US" },
