@@ -530,7 +530,6 @@ const NAME_TO_TICKER: Record<string, Listing> = {
   nvda: { US: "NVDA", default: "US" },
   amzn: { US: "AMZN", default: "US" },
   mrvl: { US: "MRVL", default: "US" },
-  cohr: { US: "COHR", default: "US" },
   aapl: { US: "AAPL", default: "US" },
   msft: { US: "MSFT", default: "US" },
   googl: { US: "GOOGL", default: "US" },
