@@ -87,6 +87,12 @@ const NAME_TO_TICKER: Record<string, Listing> = {
   "marvell semi": { US: "MRVL", default: "US" },
   "marvell semiconductor": { US: "MRVL", default: "US" },
 
+  // Coherent Corp — COHR
+  coherent: { US: "COHR", default: "US" },
+  "coherent corp": { US: "COHR", default: "US" },
+  "coherent corporation": { US: "COHR", default: "US" },
+  cohr: { US: "COHR", default: "US" },
+
   // Corning Inc — GLW
   corning: { US: "GLW", default: "US" },
   "corning inc": { US: "GLW", default: "US" },
@@ -524,6 +530,7 @@ const NAME_TO_TICKER: Record<string, Listing> = {
   nvda: { US: "NVDA", default: "US" },
   amzn: { US: "AMZN", default: "US" },
   mrvl: { US: "MRVL", default: "US" },
+  cohr: { US: "COHR", default: "US" },
   aapl: { US: "AAPL", default: "US" },
   msft: { US: "MSFT", default: "US" },
   googl: { US: "GOOGL", default: "US" },
