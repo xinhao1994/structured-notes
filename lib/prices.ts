@@ -359,7 +359,19 @@ export async function fetchQuote(symbol: string, market: MarketCode): Promise<Pr
   for (const f of chainForMarket(market)) {
     const q = await f(symbol, market);
     if (q && isFinite(q.price) && q.price > 0) {
-      const out = { ...q, delayed: !q.marketOpen };
+      // If the current price is below the 52-week low, the 52-week range is
+      // stale pre-split data (e.g. stock did a 8-for-1 split today and Yahoo
+      // hasn't adjusted historical data yet). Clear both values so the UI
+      // shows N/A rather than a misleading range.
+      const h52 = q.high52 && isFinite(q.high52) ? q.high52 : undefined;
+      const l52 = q.low52 && isFinite(q.low52) ? q.low52 : undefined;
+      const splitStale = l52 != null && q.price < l52 * 0.9;
+      const out = {
+        ...q,
+        high52: splitStale ? undefined : h52,
+        low52: splitStale ? undefined : l52,
+        delayed: !q.marketOpen,
+      };
       writeCache(out);
       return out;
     }
