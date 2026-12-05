@@ -11,6 +11,7 @@ import type { Tranche, PriceQuote } from "@/lib/types";
 import { tableRows, formatPx } from "@/lib/calc";
 import { TickingPrice } from "@/components/TickingPrice";
 import { isMarketOpen } from "@/lib/markets";
+import { CHAT_ENABLED } from "@/lib/features";
 
 interface Props {
   tranche: Tranche;
@@ -194,7 +195,7 @@ export const ProductTable = forwardRef<ProductTableHandle, Props>(function Produ
           <button onClick={doExportPng} className="btn h-9 px-3 text-xs" title="Export full table as PNG"><FileImage size={14} /> PNG</button>
           <button onClick={doExportPdf} className="btn h-9 px-3 text-xs" title="Export full table as PDF"><FileText size={14} /> PDF</button>
           <button onClick={doCopyTsv} className="btn h-9 px-3 text-xs" title="Copy table as TSV"><Copy size={14} /> Copy</button>
-          <button
+          {CHAT_ENABLED && (<button
             onClick={doShareToChat}
             disabled={shareStatus === "sending"}
             className={`btn h-9 px-3 text-xs ${shareStatus === "ok" ? "border-success text-success" : shareStatus === "fail" ? "border-danger text-danger" : ""}`}
@@ -204,7 +205,7 @@ export const ProductTable = forwardRef<ProductTableHandle, Props>(function Produ
               : shareStatus === "ok" ? (<><Check size={14} /> Shared!</>)
               : shareStatus === "fail" ? (<><X size={14} /> Failed</>)
               : (<><Send size={14} /> Share</>)}
-          </button>
+          </button>)}
         </div>
       </header>
 

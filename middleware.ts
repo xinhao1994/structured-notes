@@ -11,6 +11,7 @@
 // us the Supabase broadcast → dashboard pop-up in one step.
 
 import { NextRequest, NextResponse } from "next/server";
+import { CHAT_ENABLED } from "./lib/features";
 
 export const config = {
   matcher: [
@@ -20,6 +21,11 @@ export const config = {
 
 export default function middleware(req: NextRequest) {
   if (req.method !== "GET") return NextResponse.next();
+
+  // Chat temporarily switched off (lib/features.ts) — send /chat visits home.
+  if (!CHAT_ENABLED && (req.nextUrl.pathname === "/chat" || req.nextUrl.pathname.startsWith("/chat/"))) {
+    return NextResponse.redirect(new URL("/", req.url));
+  }
 
   const existingVid = req.cookies.get("snd_vid")?.value;
   const visitorId = existingVid || crypto.randomUUID();

@@ -10,8 +10,10 @@
 
 import { useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { CHAT_ENABLED } from "@/lib/features";
 
-const TABS = ["/", "/pocket", "/calculator", "/analyze", "/wayne", "/wf", "/chat"] as const;
+const ALL_TABS = ["/", "/pocket", "/calculator", "/analyze", "/wayne", "/wf", "/chat"] as const;
+const TABS = CHAT_ENABLED ? ALL_TABS : ALL_TABS.filter((t) => t !== "/chat");
 
 // Tuning
 const THRESHOLD_PX = 80;        // dragged past this → commit

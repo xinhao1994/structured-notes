@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, Wallet, Calculator, LineChart, Brain, Banknote, MessageCircle } from "lucide-react";
 import clsx from "clsx";
+import { CHAT_ENABLED } from "@/lib/features";
 
 // 7-tab nav. WF = Wealth Financing cash-flow comparison tool.
-const tabs = [
+const allTabs = [
   { href: "/", label: "Desk", icon: LayoutDashboard },
   { href: "/pocket", label: "Pocket", icon: Wallet },
   { href: "/calculator", label: "Calc", icon: Calculator },
@@ -15,12 +16,13 @@ const tabs = [
   { href: "/wf", label: "WF", icon: Banknote },
   { href: "/chat", label: "Chat", icon: MessageCircle },
 ];
+const tabs = CHAT_ENABLED ? allTabs : allTabs.filter((t) => t.href !== "/chat");
 
 export function BottomNav() {
   const path = usePathname();
   return (
     <nav className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[var(--surface)]/95 backdrop-blur-md">
-      <div className="mx-auto grid max-w-6xl grid-cols-7 px-1 pb-[max(env(safe-area-inset-bottom),6px)] pt-1.5">
+      <div className={`mx-auto grid max-w-6xl ${tabs.length === 7 ? "grid-cols-7" : "grid-cols-6"} px-1 pb-[max(env(safe-area-inset-bottom),6px)] pt-1.5`}>
         {tabs.map((t) => {
           const active = t.href === "/" ? path === "/" : path.startsWith(t.href);
           const Icon = t.icon;

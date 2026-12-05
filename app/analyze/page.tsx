@@ -37,6 +37,7 @@ import { STOCK_HOOKS, genericHook } from "@/lib/stockHooks";
 import type { MarketCode } from "@/lib/types";
 import { getSupabaseBrowser } from "@/lib/supabaseClient";
 import { encodeStock, type StockSnap } from "@/lib/stockShare";
+import { CHAT_ENABLED } from "@/lib/features";
 
 // ────────────────────────────────────────────────────────────────────────
 // SOFT CHART PALETTE — easy on the eyes for a dark-themed app. Avoids
@@ -325,7 +326,7 @@ function AnalyzePageContent() {
                 <span className="ml-1.5 text-[11px] text-[var(--text-muted)] truncate">{data.snapshot.longName}</span>
               </div>
             </div>
-            <ShareToChatButton data={data} />
+            {CHAT_ENABLED && <ShareToChatButton data={data} />}
           </div>
           <BackgroundCard data={data} />
           <CompetitorsCard data={data} onCompare={loadCompare} />

@@ -26,6 +26,7 @@ import type { MarketCode, RiskBand } from "@/lib/types";
 import { trackEvent } from "@/lib/trackEvent";
 import { useToast } from "@/components/Toast";
 import clsx from "clsx";
+import { CHAT_ENABLED } from "@/lib/features";
 
 export default function PocketPage() {
   const toast = useToast();
@@ -379,9 +380,11 @@ export default function PocketPage() {
                   View KO schedule <ChevronRight size={12} />
                 </Link>
                 <div className="flex gap-1.5">
-                  <button onClick={() => handleShareToChat(entry)} className="btn h-7 px-2 text-[11px] text-accent" title="Share this tranche to team chat">
-                    <Share2 size={11} /> Share
-                  </button>
+                  {CHAT_ENABLED && (
+                    <button onClick={() => handleShareToChat(entry)} className="btn h-7 px-2 text-[11px] text-accent" title="Share this tranche to team chat">
+                      <Share2 size={11} /> Share
+                    </button>
+                  )}
                   <button onClick={() => handlePin(entry.id)} className="btn h-7 px-2 text-[11px]" title={entry.pinned ? "Unpin" : "Pin"}>
                     {entry.pinned ? <PinOff size={11} /> : <Pin size={11} />}
                   </button>
